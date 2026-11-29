@@ -1,80 +1,135 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
-import { Linkedin, Twitter, Mail } from "lucide-react"
-
-const footerLinks = {
-  company: [
-    { name: "About Us", href: "/about" },
-    { name: "Services", href: "/services" },
-    { name: "Blog", href: "/blog" },
-    { name: "Contact", href: "/contact" },
-  ],
-  services: [
-    { name: "Dedicated Teams", href: "/services#dedicated-teams" },
-    { name: "Software Development", href: "/services#development" },
-    { name: "Quality Assurance", href: "/services#qa" },
-    { name: "Staff Augmentation", href: "/services#augmentation" },
-  ],
-}
+import { usePathname } from "next/navigation"
+import { Linkedin, Mail, Star, MapPin, Phone, ArrowRight } from "lucide-react"
+import { Button } from "../ui/button"
+import { footerLinks, reviewLinks, socialLinks } from "@/lib/data/layout.data"
 
 export function Footer() {
+  const pathname = usePathname()
+
+  // Hide footer on admin pages
+  if (pathname?.startsWith("/admin")) return null
+
   return (
-    <footer className="border-t border-border bg-foreground">
-      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-4">
-          {/* Logo and description */}
-          <div className="lg:col-span-2">
+    <footer className="border-t border-border bg-slate-50">
+      {/* Main footer content */}
+      <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-4">
+
+          {/* Brand column */}
+          <div className="lg:col-span-2 space-y-5">
             <Link href="/">
               <Image
-                src="/images/logo.png"
+                src="/images/logos/tecunique-logo-modern-refresh.svg"
                 alt="TecUnique Logo"
-                width={160}
-                height={45}
-                className="h-10 w-auto"
+                width={180}
+                height={50}
+                className="h-10 w-auto mb-4"
               />
             </Link>
-            <p className="mt-4 max-w-md text-sm text-background/70 leading-relaxed">
-              Trusted Software Engineering & Atlassian Apps Expertise. Scale with confidence. Dedicated teams delivering Atlassian apps and high-quality software at speed since 2010.
-            </p>
-            <div className="mt-6 flex gap-4">
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-background/60 hover:text-background transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-background/60 hover:text-background transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a
-                href="mailto:sales@tecunique.com"
-                className="text-background/60 hover:text-background transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="h-5 w-5" />
-              </a>
+
+            {/* Contact quick info */}
+            <div className="space-y-3">
+              <div>
+                <a
+                  href="mailto:sales@tecunique.com"
+                  className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-primary transition-colors"
+                  aria-label="Email us at sales@tecunique.com"
+                >
+                  <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <span>sales@tecunique.com</span>
+                </a>
+              </div>
+              <div>
+                <a
+                  href="tel:+919157460525"
+                  className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-primary transition-colors"
+                  aria-label="Call us at +91 915 746 0525"
+                >
+                  <Phone className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <span>+91 915 746 0525</span>
+                </a>
+              </div>
+              <div>
+                <a 
+                  href="https://maps.google.com/?q=1002,+Neptune+Edge,+Sarabhai+Campus,+Vadodara+%E2%80%93+390+007,+Gujarat,+India"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open headquarters in Google Maps"
+                  className="inline-flex items-start gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors"
+                >
+                  <MapPin className="h-4 w-4 mt-0.5 text-slate-400 shrink-0 group-hover:text-primary" aria-hidden="true" />
+                  <span>1002, Neptune Edge, Sarabhai Campus, Vadodara – 390 007, Gujarat, India</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Social and Review icons */}
+            <div className="space-y-4">
+              <div className="flex gap-3">
+                {socialLinks.map(({ href, label }) => {
+                  const Icon = label === "LinkedIn" ? Linkedin : Mail
+                  return (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 bg-white transition-all hover:border-primary/60 hover:bg-primary/5 hover:text-primary shadow-sm"
+                      aria-label={label}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
+                  )
+                })}
+              </div>
+              <div className="pt-6 border-t border-slate-200">
+                <div className="flex items-center gap-1.5 mb-2.5">
+                  <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                  <span className="text-xs font-bold text-slate-700">Read our reviews on:</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-y-2">
+                  {reviewLinks.map((link, i) => (
+                    <div key={link.name} className="flex items-center">
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center transition-opacity hover:opacity-80"
+                      >
+                        <span
+                          className="text-[12px] font-bold tracking-tight"
+                          style={{ color: link.color }}
+                        >
+                          {link.name}
+                        </span>
+                      </a>
+                      {i < reviewLinks.length - 1 && (
+                        <span className="mx-2 text-slate-300 font-bold text-[14px]">&middot;</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
           {/* Company links */}
           <div>
-            <h3 className="text-sm font-semibold text-background">Company</h3>
-            <ul className="mt-4 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-900 mb-5">Company</h3>
+            <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-background/60 hover:text-background transition-colors"
+                    className="text-sm text-slate-600 hover:text-primary transition-colors flex items-center gap-1 group"
                   >
+                    <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-200">
+                      <ArrowRight className="h-3 w-3 text-primary" />
+                    </span>
                     {link.name}
                   </Link>
                 </li>
@@ -84,14 +139,17 @@ export function Footer() {
 
           {/* Services links */}
           <div>
-            <h3 className="text-sm font-semibold text-background">Services</h3>
-            <ul className="mt-4 space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-widest text-slate-900 mb-5">Services</h3>
+            <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-background/60 hover:text-background transition-colors"
+                    className="text-sm text-slate-600 hover:text-primary transition-colors flex items-center gap-1 group"
                   >
+                    <span className="w-0 overflow-hidden group-hover:w-3 transition-all duration-200">
+                      <ArrowRight className="h-3 w-3 text-primary" />
+                    </span>
                     {link.name}
                   </Link>
                 </li>
@@ -99,11 +157,21 @@ export function Footer() {
             </ul>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 border-t border-background/20 pt-8">
-          <p className="text-center text-sm text-background/50">
+      {/* Bottom bar */}
+      <div className="border-t border-slate-200 bg-slate-100/50">
+        <div className="mx-auto max-w-7xl px-6 py-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-slate-500">
             &copy; {new Date().getFullYear()} TECUNIQUE. All rights reserved.
           </p>
+          <div className="flex gap-6">
+            {footerLinks.legal.map((item) => (
+              <Link key={item.name} href={item.href} className="text-xs text-slate-500 hover:text-slate-900 transition-colors">
+                {item.name}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
